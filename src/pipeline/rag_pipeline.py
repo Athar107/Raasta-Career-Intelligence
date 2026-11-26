@@ -4,12 +4,11 @@ import sys
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from groq import Groq
-from config import GROQ_API_KEY, LLM_MODEL, MAX_TOKENS, MAX_JOB_AGE_DAYS
+from config import get_groq_client, LLM_MODEL, MAX_TOKENS, MAX_JOB_AGE_DAYS
 from src.retrieval.retriever import retrieve
 from src.retrieval.job_filter import clean_chunks
 
-client = Groq(api_key=GROQ_API_KEY)
+client = get_groq_client()
 
 INTERN_RE = re.compile(r"\b(intern|interns|internship|internships|trainee)\b", re.I)
 

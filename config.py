@@ -11,16 +11,35 @@ def _get_secret(name, default=None):
         return value.strip()
     try:
         import streamlit as st
+        from streamlit.errors import StreamlitSecretNotFoundError
+    except ImportError:
+        return default
+
+    try:
         value = st.secrets.get(name)
-        if value:
-            return str(value).strip()
-    except Exception:
-        pass
+    except StreamlitSecretNotFoundError:
+        return default
+    if value:
+        return str(value).strip()
     return default
 
 
 # API
 GROQ_API_KEY = _get_secret("GROQ_API_KEY")
+
+
+def get_groq_client():
+    if not GROQ_API_KEY:
+        raise RuntimeError(
+            "GROQ_API_KEY is not configured. Set it in the local .env file or "
+            "in Streamlit Cloud under App settings > Secrets."
+        )
+
+    from groq import Groq
+
+    return Groq(api_key=GROQ_API_KEY)
+
+
 LLM_MODEL = "openai/gpt-oss-20b"
 MAX_TOKENS = 1024
 
