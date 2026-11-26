@@ -1,27 +1,28 @@
 import os
-from pathlib import Path
-
 from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv()
+
+
+def _get_secret(name, default=None):
+    """Pehle environment/.env, phir Streamlit Secrets."""
+    value = os.getenv(name)
+    if value:
+        return value.strip()
+    try:
+        import streamlit as st
+        value = st.secrets.get(name)
+        if value:
+            return str(value).strip()
+    except Exception:
+        pass
+    return default
+
 
 # API
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GROQ_API_KEY = _get_secret("GROQ_API_KEY")
 LLM_MODEL = "openai/gpt-oss-20b"
 MAX_TOKENS = 1024
-
-
-def get_groq_client():
-    if not GROQ_API_KEY or GROQ_API_KEY == "your_groq_api_key_here":
-        raise RuntimeError(
-            "A valid GROQ_API_KEY is not configured. Add your Groq API key to "
-            "the project .env file; see .env.example for the format."
-        )
-    from groq import Groq
-
-    return Groq(api_key=GROQ_API_KEY)
-
 
 # Data files
 JOBS_PATH = "data/raw/jobs.json"
@@ -42,5 +43,5 @@ COLLECTION_NAME = "cs_career_assistant"
 TOP_K_RESULTS = 5
 
 # Job quality filters
-MAX_JOB_AGE_DAYS = 14            # isse purani jobs nahi dikhengi
-ALLOW_UNVERIFIED_LINKS = True    # False = sirf wahi links jo verify ho gaye
+MAX_JOB_AGE_DAYS = 30
+ALLOW_UNVERIFIED_LINKS = True
