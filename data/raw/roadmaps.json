@@ -1,0 +1,17 @@
+{
+  "id": "roadmap_001",
+  "category": "roadmap",
+  "field": "AI Engineer | Flutter Dev | Backend Dev",
+  "title": "How to become AI Engineer in 2026",
+  "steps": [
+    "Python basics",
+    "Machine Learning",
+    "LLM APIs",
+    "RAG",
+    "Agents"
+  ],
+  "resources": ["roadmap.sh", "deeplearning.ai"],
+  "duration": "6-12 months",
+  "source": "roadmap.sh | reddit",
+  "date": "2026-10"
+}

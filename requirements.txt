@@ -1,0 +1,14 @@
+groq
+chromadb
+sentence-transformers
+langchain
+langchain-community
+pdfplumber
+pymupdf
+beautifulsoup4
+requests
+streamlit
+python-dotenv
+pydantic
+jobspy
+langchain-text-splitter

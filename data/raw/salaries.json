@@ -1,0 +1,13 @@
+{
+  "id": "salary_001",
+  "category": "salary",
+  "role": "Python Developer",
+  "field": "AI | SE | Web",
+  "experience_level": "junior | mid | senior",
+  "salary_pkr": "80000-120000",
+  "salary_usd": "300-500",
+  "company_type": "startup | corporate | remote",
+  "location": "Lahore | Karachi | Islamabad | Remote",
+  "source": "glassdoor | reddit",
+  "date": "2026-10"
+}
