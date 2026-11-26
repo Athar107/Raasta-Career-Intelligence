@@ -11,4 +11,4 @@ streamlit
 python-dotenv
 pydantic
 jobspy
-langchain-text-splitter
+langchain-text-splitters
